@@ -1,0 +1,11 @@
+# ~/.codex/config.toml
+# Export ASTRA_MUX_KEY=local before starting Codex if the proxy has no client token.
+model = "gpt-6.3-astra"
+model_provider = "astra_mux"
+
+[model_providers.astra_mux]
+name = "astra-mux"
+base_url = "http://127.0.0.1:8317/v1"
+env_key = "ASTRA_MUX_KEY"
+wire_api = "responses"
+

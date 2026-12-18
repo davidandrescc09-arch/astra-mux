@@ -1,0 +1,30 @@
+{
+  "host": "127.0.0.1",
+  "port": 8317,
+  "providers": [
+    {
+      "name": "primary",
+      "base_url": "https://api.example.com/v1",
+      "api_key_env": "PRIMARY_API_KEY",
+      "priority": 10,
+      "apis": ["chat"],
+      "models": ["gpt-6.3-astra"],
+      "cooldown_seconds": 60,
+      "timeout_seconds": 180
+    },
+    {
+      "name": "backup",
+      "base_url": "https://gateway.example.com/v1",
+      "api_key_env": "BACKUP_API_KEY",
+      "priority": 20,
+      "apis": ["chat", "responses"],
+      "models": ["gpt-6.3-astra"],
+      "model_map": {
+        "gpt-6.3-astra": "openai/gpt-6.3-astra"
+      },
+      "cooldown_seconds": 60,
+      "timeout_seconds": 180
+    }
+  ]
+}
+
